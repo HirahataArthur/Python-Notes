@@ -31,6 +31,8 @@ import  mysql.connector
 # for linha in mycursor:
 #     print(f"{linha['nome']} tem {linha['idade']} anos")
 
+busca = input("Qual curso você procura?").strip()
+
 
 ## Com with, fethcone() e
 @contextmanager
@@ -54,14 +56,19 @@ try:
     with conexao(**config) as conn: ## Usando with para que a memoria seja liberada automaticamente apos execução do bloco
         cursor = conn.cursor(dictionary=True)
         try:
-            cursor.execute("USE testedb")
-            cursor.execute("SELECT nome, idade from animais")
+            cursor.execute("USE cadastro")
+            cursor.execute("SELECT idcurso, nome, ano from cursos WHERE nome LIKE %s", (f"%{busca}%",),) ## Proteção contra SQL Injection
+
+            total = 0
             while True:
                 linha = cursor.fetchone()
                 if linha is None:
                     break
-                print(f"{linha['nome']} tem {linha['idade']} anos.")
+                total += 1
+                print(f"{linha['idcurso']} -  curso: {linha['nome']}  -  Lançado em: {linha['ano']}")
 
+
+            print(f"Ao todo encontrei {total} resultados para curso com: '{busca}'")
         finally:
             cursor.close()
 except mysql.connector.Error as error:
