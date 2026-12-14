@@ -67,8 +67,10 @@ try:
                 total += 1
                 print(f"{linha['idcurso']} -  curso: {linha['nome']}  -  Lançado em: {linha['ano']}")
 
-
-            print(f"Ao todo encontrei {total} resultados para curso com: '{busca}'")
+            if total == 0:
+                print(f"Nenhum resultado corresponde a: '{busca}'")
+            else:
+                print(f"Ao todo encontrei {total} resultados para curso com: '{busca}'")
         finally:
             cursor.close()
 except mysql.connector.Error as error:
