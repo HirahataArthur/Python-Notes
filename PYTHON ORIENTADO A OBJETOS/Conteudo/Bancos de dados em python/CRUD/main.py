@@ -26,7 +26,22 @@ def create():
             cursor = conn.cursor(dictionary=True)
             try:
                 nome_novo = str(input("Insira o nome do aluno a ser adicionado: "))
+                if not nome_novo:
+                    print("[ERRO] O nome é um campo obrigatório.")
+                    return
+                elif len(nome_novo) < 3:
+                    print("[ERRO] Nome não pode ser menor do que 3.")
+                    return
+                elif len(nome_novo) > 30:
+                    print("[ERRO] Nome muito grande")
+                    return
                 curso_novo = str(input("Insira o curso do aluno: "))
+                if not curso_novo:
+                    print("[ERRO] O curso é um campo obrigatório.")
+                    return
+                elif len(curso_novo) < 3:
+                    print("[ERRO] Curso não pode ser menor do que 3.")
+                    return
                 # Uses placeholders so the input is sent as data, never as SQL.
                 cursor.execute(
                     "INSERT INTO alunos (nome, curso) VALUES (%s, %s)",
@@ -110,6 +125,15 @@ def atualizar():
                                 print(f"ID: {linha['id']} - Aluno: {linha['nome']} - Curso: {linha['curso']}")
                             id_alterado = input("Insira o id do nome a ser alterado: ").strip()
                             nome_alterado = input("Insira o novo nome para o id selecionado: ").strip()
+                            if not nome_alterado:
+                                print("[ERRO] O nome é um campo obrigatório.")
+                                return
+                            elif len(nome_alterado) < 3:
+                                print("[ERRO] Nome não pode ser menor do que 3.")
+                                return
+                            elif len(nome_alterado) > 30:
+                                print("[ERRO] Nome muito grande")
+                                return
                             try:
                                 # Converts the ID before using it as a bound parameter.
                                 id_alterado = int(id_alterado)
@@ -136,6 +160,9 @@ def atualizar():
                                 print(f"ID: {linha['id']} - Aluno: {linha['nome']} - Curso: {linha['curso']}")
                             id_alterado = input("Insira o id do curso a ser alterado: ").strip()
                             curso_alterado = input("Insira o novo curso para o id selecionado: ").strip()
+                            if not curso_alterado:
+                                print("[ERRO] Curso é um campo obrigatório.")
+                                return
                             try:
                                 # Converts the ID before using it as a bound parameter.
                                 id_alterado = int(id_alterado)
