@@ -63,7 +63,7 @@ def busca():
                 busca = str(input("Insira o nome do aluno que estiver buscando\n")).strip()
 
 
-                cursor.execute("SELECT id, nome, curso FROM alunos WHERE nome LIKE %s", (f"%{busca}%",))
+                cursor.execute("SELECT id, nome, curso FROM alunos WHERE nome LIKE %s ORDER BY id;", (f"%{busca}%",))
 
                 total = 0
 
@@ -92,7 +92,7 @@ def ler():
         with conexao(**config) as conn:
             cursor = conn.cursor(dictionary=True)
             try:
-                cursor.execute("SELECT id, nome, curso FROM alunos")
+                cursor.execute("SELECT id, nome, curso FROM alunos ORDER BY id;")
                 while True:
                     linha = cursor.fetchone()
                     if linha is None:
@@ -117,7 +117,7 @@ def atualizar():
                     match escolha_upd:
                         case "1":
                             print("Alterando nome...")
-                            cursor.execute("SELECT id, nome, curso FROM alunos")
+                            cursor.execute("SELECT id, nome, curso FROM alunos ORDER BY id;")
                             while True:
                                 linha = cursor.fetchone()
                                 if linha is None:
@@ -139,7 +139,7 @@ def atualizar():
                                 id_alterado = int(id_alterado)
                                 # Uses placeholders for both values to prevent SQL injection.
                                 cursor.execute(
-                                    "UPDATE alunos SET nome = %s WHERE id = %s",
+                                    "UPDATE alunos SET nome = %s WHERE id = %s;",
                                     (nome_alterado, id_alterado),
                                 )
                             except ValueError:
@@ -152,7 +152,7 @@ def atualizar():
                             break
                         case "2":
                             print("Alterando curso...")
-                            cursor.execute("SELECT id, nome, curso FROM alunos")
+                            cursor.execute("SELECT id, nome, curso FROM alunos ORDER BY id;")
                             while True:
                                 linha = cursor.fetchone()
                                 if linha is None:
@@ -168,7 +168,7 @@ def atualizar():
                                 id_alterado = int(id_alterado)
                                 # Uses placeholders for both values to prevent SQL injection.
                                 cursor.execute(
-                                    "UPDATE alunos SET curso = %s WHERE id = %s",
+                                    "UPDATE alunos SET curso = %s WHERE id = %s;",
                                     (curso_alterado, id_alterado),
                                 )
                             except ValueError:
@@ -198,7 +198,7 @@ def excluir():
         with conexao(**config) as conn:
             cursor = conn.cursor(dictionary=True)
             try:
-                cursor.execute("SELECT id, nome, curso FROM alunos")
+                cursor.execute("SELECT id, nome, curso FROM alunos ORDER BY id;")
                 while True:
                     linha = cursor.fetchone()
                     if linha is None:
@@ -209,7 +209,7 @@ def excluir():
                     # Converts the ID to an integer before parameterizing the query.
                     id_dlt = int(id_dlt)
                     # The placeholder keeps the ID out of the SQL command itself.
-                    cursor.execute("DELETE FROM alunos WHERE id = %s", (id_dlt,))
+                    cursor.execute("DELETE FROM alunos WHERE id = %s;", (id_dlt,))
                 except ValueError:
                     print("\n[ERRO] O ID deve ser um numero inteiro.\n")
                 else:
